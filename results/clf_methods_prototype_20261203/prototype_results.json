@@ -1,0 +1,79 @@
+{
+  "validation_seeds": [
+    71000,
+    71001,
+    71002,
+    71003,
+    71004,
+    71005
+  ],
+  "results": [
+    {
+      "strategy": "minimum_effort",
+      "decay": 0.0001,
+      "penalty": 1.0,
+      "successes": 0,
+      "attempts": 6,
+      "numerical_failures": 0,
+      "mean_time_success": null,
+      "mean_delta_v_success": null,
+      "mean_sampled_decay_violation": 0.1360659838881116
+    },
+    {
+      "strategy": "hard_lqr_filter",
+      "decay": 0.0001,
+      "penalty": 1.0,
+      "successes": 6,
+      "attempts": 6,
+      "numerical_failures": 0,
+      "mean_time_success": 6.011262968850427,
+      "mean_delta_v_success": 1.1155192647990815,
+      "mean_sampled_decay_violation": 0.12866708492547355
+    },
+    {
+      "strategy": "soft_lqr_filter",
+      "decay": 0.0001,
+      "penalty": 1.0,
+      "successes": 6,
+      "attempts": 6,
+      "numerical_failures": 0,
+      "mean_time_success": 6.742068623033713,
+      "mean_delta_v_success": 1.1299200656654487,
+      "mean_sampled_decay_violation": 0.2376883020157874
+    },
+    {
+      "strategy": "soft_lqr_filter",
+      "decay": 0.0001,
+      "penalty": 10.0,
+      "successes": 6,
+      "attempts": 6,
+      "numerical_failures": 0,
+      "mean_time_success": 6.0743704120654565,
+      "mean_delta_v_success": 1.0913006776003344,
+      "mean_sampled_decay_violation": 0.19882952556548814
+    },
+    {
+      "strategy": "soft_lqr_filter",
+      "decay": 0.001,
+      "penalty": 1.0,
+      "successes": 4,
+      "attempts": 6,
+      "numerical_failures": 2,
+      "mean_time_success": 5.188475791656664,
+      "mean_delta_v_success": 1.0484419622328174,
+      "mean_sampled_decay_violation": 0.8169914999191814
+    },
+    {
+      "strategy": "soft_lqr_filter",
+      "decay": 0.001,
+      "penalty": 10.0,
+      "successes": 0,
+      "attempts": 6,
+      "numerical_failures": 6,
+      "mean_time_success": null,
+      "mean_delta_v_success": null,
+      "mean_sampled_decay_violation": 0.8457212486889881
+    }
+  ],
+  "note": "Temporary prototypes only. Base weights all one, throttle nominal 0.5, hard thrust bound unchanged. No production controller modified."
+}

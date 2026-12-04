@@ -1,0 +1,4 @@
+{
+  "status": "interrupted",
+  "reason": "Initial validation encountered direction-normalization chatter. Superseded by the completed smoke run after adding the documented regularization."
+}

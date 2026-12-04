@@ -1,0 +1,32 @@
+{
+  "default_initial": {
+    "V": 48628.742033465416,
+    "drift": 36.20653703356044,
+    "max_correction": 6.650093589214695,
+    "min_Vdot": 29.556443444345742,
+    "max_decay": -0.0006077978209678041,
+    "requested_Vdot": -4.862874203346542
+  },
+  "initial_only_screen": {
+    "candidates": 256,
+    "positive_rate_at_all_five_points": 11,
+    "current_rate_feasible_at_all_five_points": 5,
+    "best": {
+      "q": [
+        0.49359173911975174,
+        0.017079668367411,
+        51.52681362641824,
+        18.502516537165793,
+        2.042867750164537,
+        0.6257640917325863
+      ],
+      "r": [
+        64.32016245040967,
+        9.707365697973723,
+        8.61938262663859
+      ],
+      "max_decay_all_five_initial_points": 0.0003178350150060856
+    },
+    "note": "Initial state and four position-box corners only; no trajectory validation, no PSO, no stability certificate."
+  }
+}

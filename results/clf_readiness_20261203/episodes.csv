@@ -1,0 +1,49 @@
+weight_set,decay_per_s,case_seed,success,time,dv,numerical_error,violation
+default,0.0001,71000,False,10.0,1.1863848862109687,,0.13318541619247654
+default,0.0001,71001,False,10.0,1.1597014468677713,,0.1233689180070759
+default,0.0001,71002,False,10.0,1.1554574473974875,,0.1178676690045432
+default,0.0001,71003,False,10.0,1.1647714642220142,,0.12396035217601328
+default,0.0001,71004,False,10.0,1.2211447355409883,,0.1615898368497855
+default,0.0001,71005,False,10.0,1.2339845081788723,,0.1564237110987753
+default,0.0003,71000,False,10.0,1.3296479985297103,,0.18674644424644424
+default,0.0003,71001,False,10.0,1.2917855008926011,,0.16618163131321026
+default,0.0003,71002,False,10.0,1.256292094780149,,0.14730497414707938
+default,0.0003,71003,False,10.0,1.301839562095757,,0.1762887381308434
+default,0.0003,71004,False,10.0,1.3435469364889008,,0.1819958550221708
+default,0.0003,71005,False,10.0,1.4078109983062157,,0.17979166666666666
+default,0.001,71000,False,3.5,1.482680391351703,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.7946160446160446
+default,0.001,71001,False,3.5,1.4241175941837654,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.7760617760617761
+default,0.001,71002,False,3.5,1.403597708386948,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.7713963963963965
+default,0.001,71003,False,3.5,1.4390190897731236,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.7824290455869403
+default,0.001,71004,False,3.5,1.529355205269436,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.831959706959707
+default,0.001,71005,False,3.5,1.572639373700613,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.8714071214071214
+default,0.003,71000,False,2.9999999999999996,1.4170679024705197,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+default,0.003,71001,False,2.9999999999999996,1.4170679024705184,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+default,0.003,71002,False,2.7499999999999996,1.2989765405770168,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+default,0.003,71003,False,2.9999999999999996,1.4170679024705208,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+default,0.003,71004,False,2.9999999999999996,1.4170679024705193,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+default,0.003,71005,False,3.25,1.5286395743636132,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.9777327935222673
+lqr_tuned,0.0001,71000,False,10.0,1.2810124380582208,,0.15886717627571287
+lqr_tuned,0.0001,71001,False,10.0,1.2823729375143482,,0.1555546096110923
+lqr_tuned,0.0001,71002,False,10.0,1.2805835593645591,,0.1620485046632351
+lqr_tuned,0.0001,71003,False,10.0,1.2775761422222525,,0.16207991384259035
+lqr_tuned,0.0001,71004,False,10.0,1.2887545539403702,,0.1705831480070218
+lqr_tuned,0.0001,71005,False,10.0,1.305011630653572,,0.17905079476264957
+lqr_tuned,0.0003,71000,False,10.0,1.3814247351553257,,0.20240617135353975
+lqr_tuned,0.0003,71001,False,10.0,1.3617419730144724,,0.18706114298219562
+lqr_tuned,0.0003,71002,False,10.0,1.3420403214676777,,0.18625485622597304
+lqr_tuned,0.0003,71003,False,10.0,1.3657495876720975,,0.18880407158405937
+lqr_tuned,0.0003,71004,False,10.0,1.4515423102487823,,0.20947882871021511
+lqr_tuned,0.0003,71005,False,10.0,1.4973289454909178,,0.2233670867223499
+lqr_tuned,0.001,71000,False,3.7500000000000004,1.5271898896786904,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.7947331947331947
+lqr_tuned,0.001,71001,False,3.5,1.4451982170709827,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.8187233285917497
+lqr_tuned,0.001,71002,False,2.9999999999999996,1.3748621947964192,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.9246088193456615
+lqr_tuned,0.001,71003,False,3.5,1.46350019980959,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.8316173316173316
+lqr_tuned,0.001,71004,True,5.485095691128197,1.6554668498526186,,0.57002457002457
+lqr_tuned,0.001,71005,False,4.500000000000001,1.7213475587625031,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",0.7254083351644327
+lqr_tuned,0.003,71000,False,2.9999999999999996,1.4170679024705197,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+lqr_tuned,0.003,71001,False,2.7499999999999996,1.2989765405770184,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+lqr_tuned,0.003,71002,False,2.7499999999999996,1.2989765405770173,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+lqr_tuned,0.003,71003,False,2.9999999999999996,1.417067902470519,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+lqr_tuned,0.003,71004,False,3.5,1.6532519190402548,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0
+lqr_tuned,0.003,71005,False,3.7500000000000004,1.7713445737227795,"Integration exceeded its evaluation budget. Inspect controller switching, action scales, and direction regularization.",1.0

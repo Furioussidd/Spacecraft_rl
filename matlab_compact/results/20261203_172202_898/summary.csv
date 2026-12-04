@@ -1,0 +1,5 @@
+controller,model_count,attempts,successes,success_rate,numerical_errors,mean_time_rev_success,mean_delta_v_m_s_success,std_between_seed_mean_time,std_between_seed_mean_delta_v,mean_clf_infeasible_sample_fraction,max_thrust_ratio
+Fixed LQR,1,30,30,1,0,6.91980800674994,1.10816077093002,NaN,NaN,NaN,0.499999655461053
+Fixed CLF,1,30,30,1,0,6.00302759229814,1.11240724886528,NaN,NaN,0.134997719110111,1
+RL-LQR,3,90,90,1,0,5.65371715290689,1.00904907689644,0.102489757865769,0.0195121339983028,NaN,0.499999872092692
+RL-CLF,3,90,90,1,0,4.31554870659024,1.00215369126307,0.0734978207583077,0.00547329371234585,0.144703376651078,1

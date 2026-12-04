@@ -1,0 +1,5 @@
+controller,attempts,success_rate,mean_time_rev_success,mean_delta_v_m_s_success
+Fixed LQR,3,1,7.0787475947465,1.13626480205254
+Fixed CLF (lqr_reference),3,1,5.89963564587531,1.10969993495078
+RL-LQR,3,1,5.59239416991578,1.01373934265345
+RL-CLF (lqr_reference) [SMOKE],3,1,5.90873139457794,1.11021669259108

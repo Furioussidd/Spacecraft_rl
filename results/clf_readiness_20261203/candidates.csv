@@ -1,0 +1,9 @@
+weight_set,decay_per_s,successes,attempts,numerical_failures,mean_time_revolutions_success,mean_delta_v_m_s_success,mean_sampled_decay_violation_fraction
+default,0.0001,0,6,0,,,0.1360659838881116
+default,0.0003,0,6,0,,,0.17305155158773577
+default,0.001,0,6,6,,,0.804645015171331
+default,0.003,0,6,6,,,0.9962887989203778
+lqr_tuned,0.0001,0,6,0,,,0.16469735786038364
+lqr_tuned,0.0003,0,6,0,,,0.19956202626305544
+lqr_tuned,0.001,1,6,5,5.485095691128197,1.6554668498526186,0.7775192632461567
+lqr_tuned,0.003,0,6,6,,,1.0

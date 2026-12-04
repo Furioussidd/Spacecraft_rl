@@ -1,0 +1,96 @@
+{
+  "environment": {
+    "mu_m3_s2": 398600000000000.0,
+    "orbit_radius_m": 6871000.0,
+    "thrust_n": 0.0025,
+    "initial_mass_kg": 30.0,
+    "isp_s": 3300.0,
+    "g0_m_s2": 9.80665,
+    "initial_state": [
+      500.0,
+      -500.0,
+      0.0,
+      1.0,
+      -1.0,
+      0.0
+    ],
+    "position_spread_m": [
+      40.0,
+      100.0,
+      0.0
+    ],
+    "position_tolerance_m": 1.0,
+    "velocity_tolerance_m_s": 0.001,
+    "max_revolutions": 10.0,
+    "control_interval_revolutions": 0.25,
+    "rl_only_interval_revolutions": 0.05,
+    "state_scale": [
+      1000.0,
+      1000.0,
+      1000.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "weight_log10_bounds": [
+      -2.0,
+      2.0
+    ],
+    "decay_log10_bounds": [
+      -6.0,
+      -2.0
+    ],
+    "baseline_decay_per_s": 0.0001,
+    "baseline_q_multipliers": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "baseline_r_multipliers": [
+      1,
+      1,
+      1
+    ],
+    "baseline_throttle": 0.5,
+    "fixed_lqr_form": "direction",
+    "learn_auxiliary_parameters": false,
+    "observation_mode": "paper7",
+    "objective": "time",
+    "rtol": 1e-07,
+    "atol": 1e-09,
+    "integration_steps_per_orbit": 128,
+    "integration_max_evaluations": 20000,
+    "direction_regularization_fraction": 0.01,
+    "minimum_mass_kg": 1.0
+  },
+  "ppo": {
+    "hidden_layers": 4,
+    "width": 64,
+    "n_steps": 200,
+    "batch_size": 50,
+    "n_epochs": 10,
+    "learning_rate": 0.0003,
+    "clip_range": 0.2,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.0,
+    "initial_std": 0.1,
+    "eval_freq": 2000,
+    "eval_episodes": 5
+  },
+  "mode": "rl_lqr",
+  "seed": 0,
+  "requested_steps": 40000,
+  "smoke_test": false,
+  "config_file": "C:\\UW\\aa_583\\spacecraft_rl\\configs\\course_comparison.json",
+  "versions": {
+    "stable-baselines3": "2.7.1",
+    "torch": "2.10.0",
+    "gymnasium": "1.2.3",
+    "numpy": "2.4.2",
+    "scipy": "1.17.1"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "source_run": "C:\\UW\\aa_583\\spacecraft_rl\\runs\\20261203_142626_327049_rl_lqr_seed0",
+  "training_steps": 4000,
+  "training_episodes": 138,
+  "training_success_rate": 1.0,
+  "configuration": {
+    "environment": {
+      "mu_m3_s2": 398600000000000.0,
+      "orbit_radius_m": 6871000.0,
+      "thrust_n": 0.0025,
+      "initial_mass_kg": 30.0,
+      "isp_s": 3300.0,
+      "g0_m_s2": 9.80665,
+      "initial_state": [
+        500.0,
+        -500.0,
+        0.0,
+        1.0,
+        -1.0,
+        0.0
+      ],
+      "position_spread_m": [
+        40.0,
+        100.0,
+        0.0
+      ],
+      "position_tolerance_m": 1.0,
+      "velocity_tolerance_m_s": 0.001,
+      "max_revolutions": 10.0,
+      "control_interval_revolutions": 0.25,
+      "rl_only_interval_revolutions": 0.05,
+      "state_scale": [
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "weight_log10_bounds": [
+        -2.0,
+        2.0
+      ],
+      "decay_log10_bounds": [
+        -6.0,
+        -2.0
+      ],
+      "baseline_decay_per_s": 0.0001,
+      "baseline_q_multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_r_multipliers": [
+        1,
+        1,
+        1
+      ],
+      "baseline_throttle": 0.5,
+      "fixed_lqr_form": "direction",
+      "learn_auxiliary_parameters": false,
+      "observation_mode": "paper7",
+      "objective": "time",
+      "rtol": 1e-07,
+      "atol": 1e-09,
+      "integration_steps_per_orbit": 128,
+      "integration_max_evaluations": 20000,
+      "direction_regularization_fraction": 0.01,
+      "minimum_mass_kg": 1.0
+    },
+    "ppo": {
+      "hidden_layers": 4,
+      "width": 64,
+      "n_steps": 200,
+      "batch_size": 50,
+      "n_epochs": 10,
+      "learning_rate": 0.0003,
+      "clip_range": 0.2,
+      "gamma": 1.0,
+      "gae_lambda": 0.95,
+      "ent_coef": 0.0,
+      "initial_std": 0.1,
+      "eval_freq": 2000,
+      "eval_episodes": 5
+    },
+    "mode": "rl_lqr",
+    "seed": 0,
+    "requested_steps": 4000,
+    "smoke_test": false,
+    "config_file": "C:\\UW\\aa_583\\spacecraft_rl\\configs\\course_comparison.json",
+    "versions": {
+      "stable-baselines3": "2.7.1",
+      "torch": "2.10.0",
+      "gymnasium": "1.2.3",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1"
+    }
+  },
+  "evaluation_versions": {
+    "stable-baselines3": "2.9.2",
+    "torch": "2.15.0+cpu",
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "loader_note": "Inference-only training schedule replacements; all saved network tensors verified unchanged",
+  "evaluation_seeds": [
+    60000,
+    60001,
+    60002,
+    60003,
+    60004,
+    60005,
+    60006,
+    60007,
+    60008,
+    60009,
+    60010,
+    60011,
+    60012,
+    60013,
+    60014,
+    60015,
+    60016,
+    60017,
+    60018,
+    60019,
+    60020,
+    60021,
+    60022,
+    60023,
+    60024,
+    60025,
+    60026,
+    60027,
+    60028,
+    60029
+  ],
+  "checkpoint_steps": {
+    "final": 4000,
+    "validation_best": 2000
+  },
+  "summaries": {
+    "fixed_lqr": {
+      "episodes": 30,
+      "successes": 30,
+      "success_rate": 1.0,
+      "mean_time_revolutions_success": 6.96243352796955,
+      "std_time_revolutions_success": 0.23759317785845055,
+      "mean_delta_v_m_s_success": 1.1186406093855465,
+      "mean_terminal_distance_m": 0.7821404843167087,
+      "mean_terminal_speed_m_s": 0.0005724094029734051
+    },
+    "final": {
+      "episodes": 30,
+      "successes": 30,
+      "success_rate": 1.0,
+      "mean_time_revolutions_success": 6.906297454121986,
+      "std_time_revolutions_success": 0.2769554222933211,
+      "mean_delta_v_m_s_success": 1.1216720158449198,
+      "mean_terminal_distance_m": 0.7876148085260055,
+      "mean_terminal_speed_m_s": 0.0005305344922894121
+    },
+    "validation_best": {
+      "episodes": 30,
+      "successes": 30,
+      "success_rate": 1.0,
+      "mean_time_revolutions_success": 6.9449625997984255,
+      "std_time_revolutions_success": 0.2792731557421816,
+      "mean_delta_v_m_s_success": 1.1254161734060548,
+      "mean_terminal_distance_m": 0.7855463263121286,
+      "mean_terminal_speed_m_s": 0.000541738361773607
+    }
+  },
+  "paired_comparisons": {
+    "final": {
+      "common_successes": 30,
+      "time_revolutions": {
+        "baseline_mean": 6.96243352796955,
+        "policy_mean": 6.906297454121986,
+        "improvement_percent": 0.8062708767279959,
+        "wins": 24,
+        "paired_bootstrap_95_percent_interval": [
+          0.2150178037080803,
+          1.3379581694702916
+        ]
+      },
+      "delta_v_m_s": {
+        "baseline_mean": 1.1186406093855465,
+        "policy_mean": 1.1216720158449198,
+        "improvement_percent": -0.2709902031036031,
+        "wins": 6,
+        "paired_bootstrap_95_percent_interval": [
+          -0.457574876402052,
+          -0.0991260980320919
+        ]
+      },
+      "action_diagnostics": {
+        "minimum": -0.10129866749048233,
+        "maximum": 0.0911228209733963,
+        "boundary_fraction": 0.0,
+        "q_multiplier_range": [
+          0.8008825278863678,
+          1.521407812148519
+        ],
+        "r_multiplier_range": [
+          0.6271951119599624,
+          1.1779243945698452
+        ]
+      }
+    },
+    "validation_best": {
+      "common_successes": 30,
+      "time_revolutions": {
+        "baseline_mean": 6.96243352796955,
+        "policy_mean": 6.9449625997984255,
+        "improvement_percent": 0.25093134607231665,
+        "wins": 23,
+        "paired_bootstrap_95_percent_interval": [
+          -0.3690870820484719,
+          0.7504900816640404
+        ]
+      },
+      "delta_v_m_s": {
+        "baseline_mean": 1.1186406093855465,
+        "policy_mean": 1.1254161734060548,
+        "improvement_percent": -0.6056962319855342,
+        "wins": 4,
+        "paired_bootstrap_95_percent_interval": [
+          -0.8521369543218681,
+          -0.38075237580185534
+        ]
+      },
+      "action_diagnostics": {
+        "minimum": -0.10521652549505234,
+        "maximum": 0.0953139141201973,
+        "boundary_fraction": 0.0,
+        "q_multiplier_range": [
+          0.8006092385854369,
+          1.5510572506717455
+        ],
+        "r_multiplier_range": [
+          0.6159804787553005,
+          1.1296977652292783
+        ]
+      }
+    }
+  },
+  "validation": [
+    {
+      "step": 2000,
+      "mean_return": 3.1024446,
+      "returns": [
+        3.071745,
+        3.087671,
+        3.074984,
+        3.060297,
+        3.217526
+      ]
+    },
+    {
+      "step": 4000,
+      "mean_return": 2.8702576,
+      "returns": [
+        2.390609,
+        3.089023,
+        2.475649,
+        3.273487,
+        3.12252
+      ]
+    }
+  ]
+}

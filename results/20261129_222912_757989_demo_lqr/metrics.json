@@ -1,0 +1,11 @@
+{
+  "seed": 0,
+  "success": true,
+  "termination_reason": "success",
+  "reward": 3.519345371048291,
+  "time_revolutions": 6.480654628951709,
+  "delta_v_m_s": 0.95855496660911,
+  "distance_m": 0.46417238517223025,
+  "speed_m_s": 0.0008857448824822655,
+  "clf_violation_fraction_mean": ""
+}

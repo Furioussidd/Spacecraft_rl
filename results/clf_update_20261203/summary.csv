@@ -1,0 +1,3 @@
+clf_form,attempts,successes,numerical_errors,mean_time_success,mean_delta_v_success
+lqr_reference,37,37,0,5.9174165859025925,1.0979964287162116
+minimum_effort,6,0,0,,

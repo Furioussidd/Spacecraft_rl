@@ -1,0 +1,93 @@
+{
+  "validation_seeds": [
+    71000,
+    71001,
+    71002,
+    71003,
+    71004,
+    71005
+  ],
+  "results": [
+    {
+      "weight_set": "default",
+      "decay_per_s": 0.0001,
+      "successes": 0,
+      "attempts": 6,
+      "numerical_failures": 0,
+      "mean_time_revolutions_success": null,
+      "mean_delta_v_m_s_success": null,
+      "mean_sampled_decay_violation_fraction": 0.1360659838881116
+    },
+    {
+      "weight_set": "default",
+      "decay_per_s": 0.0003,
+      "successes": 0,
+      "attempts": 6,
+      "numerical_failures": 0,
+      "mean_time_revolutions_success": null,
+      "mean_delta_v_m_s_success": null,
+      "mean_sampled_decay_violation_fraction": 0.17305155158773577
+    },
+    {
+      "weight_set": "default",
+      "decay_per_s": 0.001,
+      "successes": 0,
+      "attempts": 6,
+      "numerical_failures": 6,
+      "mean_time_revolutions_success": null,
+      "mean_delta_v_m_s_success": null,
+      "mean_sampled_decay_violation_fraction": 0.804645015171331
+    },
+    {
+      "weight_set": "default",
+      "decay_per_s": 0.003,
+      "successes": 0,
+      "attempts": 6,
+      "numerical_failures": 6,
+      "mean_time_revolutions_success": null,
+      "mean_delta_v_m_s_success": null,
+      "mean_sampled_decay_violation_fraction": 0.9962887989203778
+    },
+    {
+      "weight_set": "lqr_tuned",
+      "decay_per_s": 0.0001,
+      "successes": 0,
+      "attempts": 6,
+      "numerical_failures": 0,
+      "mean_time_revolutions_success": null,
+      "mean_delta_v_m_s_success": null,
+      "mean_sampled_decay_violation_fraction": 0.16469735786038364
+    },
+    {
+      "weight_set": "lqr_tuned",
+      "decay_per_s": 0.0003,
+      "successes": 0,
+      "attempts": 6,
+      "numerical_failures": 0,
+      "mean_time_revolutions_success": null,
+      "mean_delta_v_m_s_success": null,
+      "mean_sampled_decay_violation_fraction": 0.19956202626305544
+    },
+    {
+      "weight_set": "lqr_tuned",
+      "decay_per_s": 0.001,
+      "successes": 1,
+      "attempts": 6,
+      "numerical_failures": 5,
+      "mean_time_revolutions_success": 5.485095691128197,
+      "mean_delta_v_m_s_success": 1.6554668498526186,
+      "mean_sampled_decay_violation_fraction": 0.7775192632461567
+    },
+    {
+      "weight_set": "lqr_tuned",
+      "decay_per_s": 0.003,
+      "successes": 0,
+      "attempts": 6,
+      "numerical_failures": 6,
+      "mean_time_revolutions_success": null,
+      "mean_delta_v_m_s_success": null,
+      "mean_sampled_decay_violation_fraction": 1.0
+    }
+  ],
+  "note": "Fixed-controller diagnostic only. Numerical failures are recorded separately. No production settings changed."
+}
