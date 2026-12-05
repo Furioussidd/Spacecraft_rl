@@ -1,9 +1,16 @@
 function [summary,outputFolder] = spacecraft_compare(settings)
 %SPACECRAFT_COMPARE Shared cases, independent fixed baselines, all RL seeds.
 % Local functions below contain the simulator, controller, actor, and checks.
-validateattributes(settings.number_cases,{'numeric'},{'scalar','integer','positive'});
 outputFolder = settings.output_folder;
 assert(~isfolder(outputFolder),'Choose a new output folder to preserve earlier runs.');
+if isfield(settings,'saved_experiment_file') && strlength(settings.saved_experiment_file) > 0
+    saved = load(settings.saved_experiment_file,'results','methods','cases','summary');
+    export_report_figures(saved.results,saved.methods,saved.cases,outputFolder);
+    summary = saved.summary;
+    return
+end
+
+validateattributes(settings.number_cases,{'numeric'},{'scalar','integer','positive'});
 cases = readtable(settings.initial_states_file);
 assert(height(cases) >= settings.number_cases,'Not enough saved initial states.');
 cases = cases(1:settings.number_cases,:);
@@ -130,6 +137,7 @@ writetable(summary,fullfile(outputFolder,'summary.csv'));
 save(fullfile(outputFolder,'experiment.mat'),'settings','methods','cases', ...
     'results','episodes','perSeed','summary','parityReports','-v7');
 plot_final_comparison(results,methods,fullfile(outputFolder,'comparison.png'));
+export_report_figures(results,methods,cases,fullfile(outputFolder,'report_figures'));
 end
 
 function tableOut = summarize_methods(episodes,byFamily)
@@ -222,6 +230,192 @@ title(layout,'Same saved starting state; seed 0 examples. Tables report all seed
 set(findall(fig,'Type','text'),'Color',[.1 .1 .1]);
 exportgraphics(fig,destination,'Resolution',150);
 close(fig);
+end
+
+function export_report_figures(results,methods,cases,folder)
+% Prefer seed 0 for each learned controller. Use the first common saved case.
+learned = zeros(1,2);
+families = {'RL-LQR','RL-CLF'};
+for j = 1:2
+    candidates = find(strcmp({methods.family},families{j}));
+    if ~isempty(candidates)
+        [~,first] = min([methods(candidates).seed]);
+        learned(j) = candidates(first);
+    end
+end
+baselines = find(ismember({methods.mode},{'lqr','clf'}));
+available = find(learned > 0);
+selected = [baselines,learned(available)];
+commonCase = find(all(~cellfun(@isempty,results(selected,:)),1),1);
+if ~isfolder(folder), mkdir(folder); end
+if ~isempty(available) && ~isempty(commonCase)
+    plot_report_controls(results,methods,available,learned,commonCase,cases,folder);
+end
+if ~isempty(available) && any(~cellfun(@isempty,results(learned(available),:)),'all')
+    plot_report_trajectories(results,methods,learned(available),commonCase,folder);
+end
+if ~isempty(commonCase)
+    clfMethods = selected(ismember({methods(selected).mode},{'clf','rl_clf'}));
+    plot_report_clf(results,methods,clfMethods,commonCase,cases,folder);
+end
+end
+
+function plot_report_controls(results,methods,available,learned,caseIndex,cases,folder)
+fig = report_figure([1100,840]);
+cleanup = onCleanup(@() close(fig));
+layout = tiledlayout(fig,2,numel(available),'TileSpacing','compact','Padding','compact');
+caseNote = sprintf('Shared test case %d (initial-state seed %d)',caseIndex,cases.case_seed(caseIndex));
+title(layout,caseNote,'Color',[.1 .1 .1]);
+
+allPaths = results([available,learned(available)],caseIndex);
+[xLimits,yLimits] = report_trajectory_limits(allPaths);
+rlPaths = results(learned(available),caseIndex);
+durations = cellfun(@(r) r.metrics.time_revolutions,rlPaths);
+endOrbit = max(1,ceil(max(durations)));
+axisColors = [0 .38 .66; .78 .31 .14; .16 .55 .37];
+familyColors = [0 .38 .66; .48 .27 .68];
+for k = 1:numel(available)
+    baseline = available(k);
+    rl = learned(baseline);
+    ax = report_axes(layout,k);
+    fixed = results{baseline,caseIndex};
+    r = results{rl,caseIndex};
+    plot(ax,fixed.state(:,1),fixed.state(:,2),'--','Color',[.33 .36 .40], ...
+        'LineWidth',1.45,'DisplayName',methods(baseline).family);
+    plot(ax,r.state(:,1),r.state(:,2),'Color',familyColors(baseline,:), ...
+        'LineWidth',1.7,'DisplayName',methods(rl).family);
+    mark_report_endpoints(ax,r);
+    set_report_xy(ax,xLimits,yLimits);
+    title(ax,sprintf('(%c) %s trajectories','a'+k-1,upper(methods(baseline).mode)));
+    legend(ax,'Location','northoutside','Orientation','horizontal','NumColumns',2);
+
+    ax = report_axes(layout,k+numel(available));
+    config = methods(rl).config;
+    orbit = r.time_s/config.orbit_period_s;
+    components = {'$u_x$','$u_y$','$u_z$'};
+    for dimension = 1:3
+        plot(ax,orbit,1e5*r.acceleration(:,dimension),'Color',axisColors(dimension,:), ...
+            'LineWidth',1.25,'DisplayName',components{dimension});
+    end
+    plot(ax,orbit,1e5*vecnorm(r.acceleration,2,2),'Color',[.17 .17 .17], ...
+        'LineWidth',1.45,'DisplayName','$\|u\|$');
+    cap = config.thrust_n./max(r.state(:,7),config.minimum_mass_kg);
+    plot(ax,orbit,1e5*cap,':','Color',[.26 .26 .26],'LineWidth',1.55, ...
+        'DisplayName','$T_{\max}/m(t)$');
+    xlim(ax,[0,endOrbit]);
+    capMax = max(1e5*cap);
+    ylim(ax,[-1.12,1.12]*capMax);
+    xlabel(ax,'Elapsed orbits');
+    ylabel(ax,'Acceleration (10^{-5} m/s^2)');
+    title(ax,sprintf('(%c) %s acceleration','a'+k+numel(available)-1,methods(rl).label));
+    legend(ax,'Location','southoutside','Orientation','horizontal', ...
+        'NumColumns',5,'Interpreter','latex');
+end
+save_report_figure(fig,folder,'01_trajectories_and_acceleration');
+end
+
+function plot_report_trajectories(results,methods,indices,highlightCase,folder)
+fig = report_figure([1100,570]);
+cleanup = onCleanup(@() close(fig));
+layout = tiledlayout(fig,1,numel(indices),'TileSpacing','compact','Padding','compact');
+title(layout,'Rendezvous trajectories across the saved starting states','Color',[.1 .1 .1]);
+[xLimits,yLimits] = report_trajectory_limits(results(indices,:));
+for k = 1:numel(indices)
+    m = indices(k);
+    ax = report_axes(layout,k);
+    valid = find(~cellfun(@isempty,results(m,:)));
+    if isempty(valid), continue; end
+    example = highlightCase;
+    if isempty(example), example = valid(1); end
+    for j = valid
+        r = results{m,j};
+        plot(ax,r.state(:,1),r.state(:,2),'Color',[.76 .78 .82], ...
+            'LineWidth',.7,'HandleVisibility','off');
+    end
+    r = results{m,example};
+    color = [0 .38 .66];
+    if strcmp(methods(m).mode,'rl_clf'), color = [.48 .27 .68]; end
+    plot(ax,r.state(:,1),r.state(:,2),'Color',color,'LineWidth',1.8, ...
+        'DisplayName',sprintf('Example case %d',example));
+    mark_report_endpoints(ax,r);
+    set_report_xy(ax,xLimits,yLimits);
+    title(ax,sprintf('(%c) %s (%d cases)','a'+k-1,methods(m).label,numel(valid)));
+    legend(ax,'Location','northoutside','Orientation','horizontal');
+end
+save_report_figure(fig,folder,'02_test_trajectory_overlays');
+end
+
+function plot_report_clf(results,methods,indices,caseIndex,cases,folder)
+if isempty(indices), return; end
+fig = report_figure([1100,420]);
+cleanup = onCleanup(@() close(fig));
+layout = tiledlayout(fig,1,numel(indices),'TileSpacing','compact','Padding','compact');
+title(layout,sprintf('CLF decay on shared test case %d (initial-state seed %d)', ...
+    caseIndex,cases.case_seed(caseIndex)),'Color',[.1 .1 .1]);
+axesList = gobjects(1,numel(indices));
+for k = 1:numel(indices)
+    m = indices(k);
+    r = results{m,caseIndex};
+    ax = report_axes(layout,k);
+    axesList(k) = ax;
+    orbit = r.time_s/methods(m).config.orbit_period_s;
+    residual = NaN(size(r.V_frozen_P));
+    positiveV = r.V_frozen_P > 0;
+    residual(positiveV) = 1e3*r.clf_residual_frozen_P(positiveV)./r.V_frozen_P(positiveV);
+    yline(ax,0,':','Color',[.25 .25 .25],'HandleVisibility','off');
+    plot(ax,orbit,residual,'Color',[0 .38 .66],'LineWidth',1.3,'DisplayName','Decay residual');
+    infeasible = r.clf_feasible == 0 & positiveV;
+    plot(ax,orbit(infeasible),residual(infeasible),'.','Color',[.78 .31 .14], ...
+        'MarkerSize',8,'DisplayName','Infeasible samples');
+    xlabel(ax,'Elapsed orbits');
+    ylabel(ax,'$(\dot V + \lambda V)/V\ (10^{-3}\,\mathrm{s}^{-1})$','Interpreter','latex');
+    title(ax,methods(m).label,'Interpreter','none');
+    legend(ax,'Location','southoutside','Orientation','horizontal');
+end
+linkaxes(axesList,'xy');
+save_report_figure(fig,folder,'03_clf_decay_residual');
+end
+
+function fig = report_figure(sizePixels)
+fig = figure('Visible','off','Color','w','Position',[50,50,sizePixels]);
+end
+
+function ax = report_axes(layout,index)
+ax = nexttile(layout,index);
+hold(ax,'on'); grid(ax,'on'); box(ax,'on');
+set(ax,'Color','w','XColor',[.12 .12 .12],'YColor',[.12 .12 .12], ...
+    'GridAlpha',.15,'FontSize',12,'LineWidth',.8,'TickDir','out');
+end
+
+function [xLimits,yLimits] = report_trajectory_limits(trajectories)
+trajectories = trajectories(~cellfun(@isempty,trajectories));
+paths = cellfun(@(r) r.state(:,1:2),trajectories(:),'UniformOutput',false);
+xy = [zeros(1,2);vertcat(paths{:})];
+low = min(xy,[],1);
+high = max(xy,[],1);
+center = (low+high)/2;
+radius = .56*max([high-low,1]);
+xLimits = center(1) + [-radius,radius];
+yLimits = center(2) + [-radius,radius];
+end
+
+function set_report_xy(ax,xLimits,yLimits)
+axis(ax,'equal');
+xlim(ax,xLimits); ylim(ax,yLimits);
+xlabel(ax,'Relative x (m)'); ylabel(ax,'Relative y (m)');
+end
+
+function mark_report_endpoints(ax,result)
+plot(ax,result.state(1,1),result.state(1,2),'o','Color',[.15 .15 .15], ...
+    'MarkerFaceColor','w','MarkerSize',6,'LineWidth',1.15,'DisplayName','Start');
+plot(ax,0,0,'+','Color',[.15 .15 .15],'MarkerSize',8,'LineWidth',1.4,'DisplayName','Target');
+end
+
+function save_report_figure(fig,folder,stem)
+set(findall(fig,'Type','text'),'Color',[.1 .1 .1]);
+set(findall(fig,'Type','legend'),'Color','w','TextColor',[.1 .1 .1],'Box','off');
+exportgraphics(fig,fullfile(folder,[stem '.png']),'Resolution',300,'BackgroundColor','white');
+exportgraphics(fig,fullfile(folder,[stem '.pdf']),'ContentType','vector','BackgroundColor','white');
 end
 
 

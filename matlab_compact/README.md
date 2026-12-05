@@ -51,6 +51,7 @@ Each run creates a new folder under `results`:
 | `episodes.csv` | Every attempt, including numerical failures and CLF infeasibility |
 | `initial_states.csv` | Exact cases used |
 | `comparison.png` | One shared case, with seed 0 as the predetermined RL example |
+| `report_figures/` | Three report figures in 300 dpi PNG and vector PDF |
 | `experiment.mat` | All trajectories, decisions, settings, sources, tables, and check results |
 
 The RL family summaries contain 30 cases times 3 seeds, not 90 independent
@@ -63,6 +64,20 @@ The figure shows trajectories, position/speed error, delta-v, thrust relative
 to its physical limit, and the CLF residual divided by V. Positive residual
 means the requested frozen-P decrease was violated. Full V, residual,
 feasibility, and parameter histories are available inside `experiment.mat`.
+
+The report figures use seed 0 for each RL controller in the full run:
+
+| Report image | Contents |
+| --- | --- |
+| `01_trajectories_and_acceleration` | Fixed and learned trajectories on the first shared case, plus RL acceleration components, magnitude, and physical limit |
+| `02_test_trajectory_overlays` | The 30 starting-state trajectories for each RL controller, with the example case highlighted |
+| `03_clf_decay_residual` | Fixed and learned CLF residuals on the example case, with infeasible solver samples marked |
+
+Use the PNG files in slides or Word and the vector PDFs in LaTeX. To export
+figures from a previous run, set `settings.saved_experiment_file` in
+`run_comparison.m` to the path of its `experiment.mat` and press **Run**.
+This saves figures directly in the new output folder using the saved data.
+The compact ZIP includes the finished 30-case figures in `report_figures/`.
 
 For a quick check, set `settings.number_cases = 1`. The default is 30.
 Leave `settings.run_checks = true` for the first run on another computer.

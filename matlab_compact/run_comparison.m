@@ -7,6 +7,8 @@ settings.run_checks = true;
 settings.initial_states_file = fullfile(folder,'initial_states.csv');
 settings.output_folder = fullfile(folder,'results', ...
     char(datetime('now','Format','yyyyMMdd_HHmmss_SSS')));
+% Set to a saved experiment.mat path to export just the report figures.
+settings.saved_experiment_file = '';
 
 % LQR weights selected on the earlier six validation cases, before testing.
 settings.lqr_q = [0.3; 0.3; 0.3; 1; 1; 1];
@@ -24,4 +26,4 @@ settings.policy_files = cellfun(@(name) fullfile(folder,'exports',name), ...
 
 [summary,outputFolder] = spacecraft_compare(settings);
 disp(summary);
-fprintf('\nSaved results: %s\n',outputFolder);
+fprintf('\nSaved output: %s\n',outputFolder);
