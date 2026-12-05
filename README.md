@@ -1,9 +1,5 @@
 # AA583 spacecraft rendezvous: LQR, CLF, and reinforcement learning
 
-This guide is for Group 6 teammates who know the controls problem but may be
-new to Python, Gymnasium, or Stable Baselines3. It explains what runs today,
-how the pieces fit together, how to run experiments, and what remains.
-
 Reference: Harry Holt and Roberto Armellin, **Reinforcement Learning Enhanced
 LQR and Control Lyapunov Functions for Spacecraft Proximity Operations**,
 IEEE Transactions on Robotics, vol. 41, pp. 5117-5129, 2025.
